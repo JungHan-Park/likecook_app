@@ -1,0 +1,26 @@
+[
+  {
+    "id": "r1",
+    "title": "김치볶음밥",
+    "category": "한식",
+    "imageUrl": "https://picsum.photos/400/200?random=1",
+    "cookTimeMinutes": 15,
+    "difficulty": "쉬움",
+    "mainIngredients": ["밥", "김치", "대파"],
+    "likes": 10,
+    "isLiked": false,
+    "isBookmarked": false
+  },
+  {
+    "id": "r2",
+    "title": "아보카도 샐러드",
+    "category": "양식",
+    "imageUrl": "https://picsum.photos/400/200?random=2",
+    "cookTimeMinutes": 10,
+    "difficulty": "쉬움",
+    "mainIngredients": ["아보카도", "토마토", "양상추"],
+    "likes": 5,
+    "isLiked": false,
+    "isBookmarked": false
+  }
+]
