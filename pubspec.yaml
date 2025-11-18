@@ -11,9 +11,14 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.3.4
+  http: ^1.1.0
+  shimmer: ^3.0.0
+  shared_preferences: ^2.2.2
 
   # ⭐ Riverpod 상태관리 추가
   flutter_riverpod: ^2.5.1
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:

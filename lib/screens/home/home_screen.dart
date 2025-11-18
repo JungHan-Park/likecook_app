@@ -5,6 +5,7 @@ import 'package:likecook_app/routes/app_routes.dart';
 import 'package:likecook_app/theme/colors.dart';
 import 'package:likecook_app/theme/text_styles.dart';
 import 'package:likecook_app/utils/format.dart';
+import 'package:likecook_app/screens/search/search_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -16,12 +17,10 @@ class HomeScreen extends ConsumerStatefulWidget {
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _ingredientController = TextEditingController();
   final List<String> _selectedIngredients = [];
-
   String? _selectedCategory;
 
   @override
   Widget build(BuildContext context) {
-    // 인기 레시피 즉시 반영
     final recipes = ref.watch(recipeProvider);
     final popular = [...recipes]..sort((a, b) => b.likes.compareTo(a.likes));
 
@@ -32,6 +31,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           children: [
             _buildTopSection(),
             const SizedBox(height: 20),
+
+            /// 🔍 검색창 - SearchScreen으로 이동
+            _buildSearchBar(),
+
+            const SizedBox(height: 20),
             _buildIngredientInput(),
             const SizedBox(height: 20),
             _buildIngredientChips(),
@@ -39,7 +43,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             _buildCategorySection(),
             const SizedBox(height: 30),
 
-            // 🔥 인기 레시피 표시
+            /// 인기 레시피 영역
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
@@ -70,7 +74,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
             const SizedBox(height: 12),
 
-            // 상위 2개만
+            /// 상위 2개만 표시
             for (int i = 0; i < (popular.length < 2 ? popular.length : 2); i++)
               _buildPopularRecipeCard(popular[i]),
 
@@ -81,6 +85,50 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
+  // ----------------------------------------------------------
+  // 🔍 검색창 UI + 네비게이션
+  // ----------------------------------------------------------
+  Widget _buildSearchBar() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const SearchScreen()),
+          );
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withValues(alpha: 0.15),
+                blurRadius: 6,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Row(
+            children: const [
+              Icon(Icons.search, color: Colors.black54, size: 26),
+              SizedBox(width: 10),
+              Text(
+                "오늘 뭐 만들어볼까요?",
+                style: TextStyle(fontSize: 16, color: Colors.black54),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ----------------------------------------------------------
+  // 인기 레시피 카드
+  // ----------------------------------------------------------
   Widget _buildPopularRecipeCard(recipe) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -139,7 +187,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  // -------------- (이 아래는 네 UI 그대로 유지) -----------------
+  // ----------------------------------------------------------
+  // 기존 코드 유지
+  // ----------------------------------------------------------
 
   Widget _buildTopSection() {
     return Container(
@@ -269,7 +319,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               return GestureDetector(
                 onTap: () {
                   setState(() => _selectedCategory = label);
-
                   Navigator.pushNamed(
                     context,
                     AppRoutes.recipeList,

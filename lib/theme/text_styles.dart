@@ -27,4 +27,9 @@ class AppTextStyles {
     fontWeight: FontWeight.bold,
     color: AppColors.textOnPrimary,
   );
+  static const titleSmall = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+    color: Colors.black87,
+  );
 }
